@@ -1,0 +1,12 @@
+{
+  "name": "osaka-english-media-studio",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "true",
+    "build": "true",
+    "output_directory": "."
+  }
+}

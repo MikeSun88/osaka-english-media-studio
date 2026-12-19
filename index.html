@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osaka English Media Studio — English posts & booking pages for Osaka shops</title>
+<meta name="description" content="Paste a Japanese caption, get a ready English Instagram post, hashtags, and a simple English booking page. Built for Osaka shops welcoming international tourists.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header>
+  <h1>🏯 Osaka English Media Studio</h1>
+  <p class="tagline">Japanese caption in → English post + hashtags + booking page out.
+     For Osaka shops losing foreign tourists to the language barrier.</p>
+  <p class="mock-badge">⚠️ MOCK MODE — demo AI layer, no live model yet.
+     Real AI connects after AWS signup (week of Dec 21).</p>
+</header>
+
+<main>
+  <section class="card" id="post-tool">
+    <h2>1. English Instagram post</h2>
+    <label>Try a sample
+      <select id="sample"></select>
+    </label>
+    <label>Shop name (English)
+      <input id="shopName" type="text" placeholder="e.g. Takoya Sample">
+    </label>
+    <label>Japanese caption
+      <textarea id="captionJa" rows="4" placeholder="本日も元気に営業中！…"></textarea>
+    </label>
+    <div class="row">
+      <label>Category
+        <select id="category">
+          <option value="takoyaki">Takoyaki</option>
+          <option value="ramen">Ramen</option>
+          <option value="cafe">Cafe / matcha</option>
+          <option value="izakaya">Izakaya</option>
+          <option value="sweets">Sweets</option>
+          <option value="shop">Shop / souvenirs</option>
+          <option value="generic" selected>Other food</option>
+        </select>
+      </label>
+      <label>Area
+        <select id="area">
+          <option value="dotonbori">Dotonbori</option>
+          <option value="shinsaibashi">Shinsaibashi</option>
+          <option value="namba">Namba</option>
+          <option value="kuromon">Kuromon Market</option>
+          <option value="shinsekai">Shinsekai</option>
+          <option value="umeda">Umeda</option>
+          <option value="nakazakicho">Nakazakicho</option>
+          <option value="osaka" selected>Osaka (general)</option>
+        </select>
+      </label>
+    </div>
+    <button id="makePost" type="button">Make my English post</button>
+    <div id="postResult" class="result" hidden>
+      <pre id="postText"></pre>
+      <p id="postTags" class="tags"></p>
+      <p id="postNote" class="note"></p>
+      <button id="copyPost" type="button" class="secondary">Copy post + hashtags</button>
+    </div>
+  </section>
+
+  <section class="card" id="page-tool">
+    <h2>2. English booking page</h2>
+    <label>Opening hours
+      <input id="hours" type="text" placeholder="11:00–22:00 (last order 21:30)">
+    </label>
+    <label>Closed days
+      <input id="closedDays" type="text" placeholder="Tuesdays">
+    </label>
+    <label>Don't-miss highlights (one per line)
+      <textarea id="highlights" rows="3" placeholder="No. 1 takoyaki — 8 pieces, ¥600&#10;English menu at the counter"></textarea>
+    </label>
+    <label>How to book
+      <textarea id="bookingNote" rows="2" placeholder="DM us on Instagram: name, date, time, people. We reply in English."></textarea>
+    </label>
+    <button id="makePage" type="button">Build my booking page</button>
+    <div id="pageResult" class="result" hidden>
+      <iframe id="pagePreview" title="Booking page preview" sandbox=""></iframe>
+      <p class="note">Template-generated page — download it and host anywhere,
+         or publish it with the studio on Amplify.</p>
+      <button id="downloadPage" type="button" class="secondary">Download page (HTML)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Why this exists</h2>
+    <p>Osaka welcomes millions of international visitors, but most small shops
+       post only in Japanese — so tourists scroll past. Agencies charge
+       ¥100,000+/month for English content. This studio is the product behind a
+       real Osaka service (¥15,000 trial / ¥30,000 standard): the owner pastes
+       what they already wrote, and gets tourist-ready English in seconds,
+       with prices and times preserved exactly — never invented.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Osaka English Media Studio — concept build for the AWS Amplify
+     “Amplify Your Ideas” challenge (#commercial-potential). Mock AI layer;
+     live model connects after AWS signup.</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

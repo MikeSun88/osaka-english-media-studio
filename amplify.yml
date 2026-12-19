@@ -1,0 +1,17 @@
+version: 1
+# Static site, no build step. Amplify Hosting serves the repo root.
+# The mock AI layer runs entirely in the browser; the live model call
+# (planned Amazon Bedrock via an Amplify backend function) is added
+# after AWS signup, week of Dec 21, 2026.
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Static site - no build step"
+  artifacts:
+    baseDirectory: .
+    files:
+      - index.html
+      - src/**/*
+  cache:
+    paths: []
